@@ -8,15 +8,14 @@ jobs:
   stack:
     name: Go
     # The shared validator builds, tests, lints, scans and measures coverage.
-    uses: devantler-tech/.github/.github/workflows/validate-go-project.yaml@d45338f0ba120e87bdb05c1f70691afe2ec9d2ca # v22.7.5
+    uses: devantler-tech/.github/.github/workflows/validate-go-project.yaml@6b3ada42edc356f738823b9ebeec3353f5acced3 # v22.10.0
     permissions:
       contents: read
       pull-requests: write # lint summaries; no branch-writing token on candidate runners
       issues: write # lint summaries
       code-quality: write # coverage upload
+      id-token: write # lets the shared Go validation (its signed-fix jobs) prove its identity to the GitHub token broker (ADR 0020)
     with:
       pr-owner: ${{ github.event.pull_request.user.login }}
-      # A repository outside devantler-tech needs no App key for validation.
+      # The token broker serves devantler-tech repositories only, so another owner's copy validates without signed fixes.
       apply-signed-fixes: ${{ github.repository_owner == 'devantler-tech' }}
-    secrets:
-      APP_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY }}
