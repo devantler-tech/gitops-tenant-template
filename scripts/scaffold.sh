@@ -63,8 +63,17 @@ go | dotnet | svelte | none) ;;
 esac
 
 name=${name:-$(basename -- "$repo_root")}
-if ! printf '%s' "$name" | grep -Eq '^[a-z0-9]([-a-z0-9]*[a-z0-9])?$'; then
-	fail "'$name' is not a valid DNS-1123 label (lower-case alphanumerics and '-', starting and ending alphanumeric); pass a name, e.g. scripts/scaffold.sh $stack my-app"
+# A DNS-1123 label is one line of at most 63 characters; grep alone accepts a name
+# when any one of its lines matches.
+newline='
+'
+case $name in
+*"$newline"*) one_line=0 ;;
+*) one_line=1 ;;
+esac
+if [ "$one_line" -eq 0 ] || [ "${#name}" -gt 63 ] ||
+	! printf '%s' "$name" | grep -Eq '^[a-z0-9]([-a-z0-9]*[a-z0-9])?$'; then
+	fail "'$name' is not a valid DNS-1123 label (at most 63 lower-case alphanumerics and '-', starting and ending alphanumeric); pass a name, e.g. scripts/scaffold.sh $stack my-app"
 fi
 
 # A .NET project name is the PascalCase form of the application name. Check it

@@ -33,10 +33,18 @@ script_dir="$(CDPATH='' cd -P -- "$(dirname -- "$0")" && pwd)"
 repo_root="$(dirname -- "$script_dir")"
 name="${1:-$(basename "$repo_root")}"
 
-# k8s resource names and the container name must be a DNS-1123 label.
-if ! printf '%s' "$name" | grep -Eq '^[a-z0-9]([-a-z0-9]*[a-z0-9])?$'; then
+# k8s resource names and the container name must be a DNS-1123 label: one line
+# of at most 63 characters (grep alone accepts a name when any one line matches).
+newline='
+'
+case "$name" in
+  *"$newline"*) one_line=0 ;;
+  *) one_line=1 ;;
+esac
+if [ "$one_line" -eq 0 ] || [ "${#name}" -gt 63 ] ||
+  ! printf '%s' "$name" | grep -Eq '^[a-z0-9]([-a-z0-9]*[a-z0-9])?$'; then
   echo "error: '$name' is not a valid DNS-1123 label" >&2
-  echo "       (lower-case alphanumerics and '-'; must start and end alphanumeric)." >&2
+  echo "       (at most 63 lower-case alphanumerics and '-'; must start and end alphanumeric)." >&2
   echo "       pass an explicit name, e.g.: scripts/rename-placeholders.sh my-tenant" >&2
   exit 1
 fi

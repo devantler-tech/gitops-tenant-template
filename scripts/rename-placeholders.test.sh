@@ -52,7 +52,10 @@ deploy="deploy"
 
 # --- Guardrails: each must reject and exit non-zero, mutating nothing ----------
 snapshot_before="$(cat "$deploy"/*.yaml)"
-for bad in "My Tenant" "UPPER" "-bad" "bad-" "with_underscore"; do
+long_name="$(printf 'a%.0s' $(seq 64))"
+for bad in "My Tenant" "UPPER" "-bad" "bad-" "with_underscore" "$long_name" "two
+lines" "my-tenant
+"; do
 	if "$script" "$bad" >/dev/null 2>&1; then
 		fail "expected rejection of invalid DNS-1123 name: '$bad'"
 	fi
