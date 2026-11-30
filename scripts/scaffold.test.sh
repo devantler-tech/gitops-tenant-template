@@ -274,6 +274,12 @@ refuse 'an unknown stack' "unknown stack 'rust'" rust
 refuse 'an unknown option' "unknown option '--tenant'" go --tenant
 refuse 'an extra argument' "unexpected argument 'extra'" go name extra
 refuse 'an invalid name' "'My_App' is not a valid DNS-1123 label" go My_App
+long_name=$(printf 'a%.0s' $(seq 64))
+refuse 'a name longer than 63 characters' "'$long_name' is not a valid DNS-1123 label" go --tenancy "$long_name"
+refuse 'a name of two lines' 'is not a valid DNS-1123 label' go 'demo
+app'
+refuse 'a name ending in a newline' 'is not a valid DNS-1123 label' go 'demo-app
+'
 refuse 'a .NET name that is not an identifier' "must start with a letter" dotnet 1app
 origin=https://github.com/devantler-tech/application-template.git
 refuse 'the upstream template' 'this is the upstream template' go
