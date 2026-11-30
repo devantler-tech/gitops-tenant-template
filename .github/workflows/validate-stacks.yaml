@@ -87,7 +87,7 @@ jobs:
 
       - name: 🧪 Build and test .NET
         if: matrix.stack == 'dotnet'
-        uses: devantler-tech/.github/actions/run-dotnet-tests@d45338f0ba120e87bdb05c1f70691afe2ec9d2ca # v22.7.5
+        uses: devantler-tech/.github/actions/run-dotnet-tests@b3dd57fbcc6e56d9d016fa65b240e7f1069da7dd # v23.11.2
         with:
           working-directory: ${{ env.APP }}
           github-token: ""
@@ -143,7 +143,7 @@ jobs:
     steps:
       - name: 📊 Require every stack to pass
         id: checks
-        uses: devantler-tech/.github/actions/aggregate-job-checks@d45338f0ba120e87bdb05c1f70691afe2ec9d2ca # v22.7.5
+        uses: devantler-tech/.github/actions/aggregate-job-checks@b3dd57fbcc6e56d9d016fa65b240e7f1069da7dd # v23.11.2
         with:
           check-workflow-startup: "true"
           job-results: ${{ join(needs.*.result, ' ') }}
