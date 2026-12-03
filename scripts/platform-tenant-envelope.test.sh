@@ -165,7 +165,7 @@ validate_openbao_authorization() (
 	platform_root=$1
 	scaffold_root=$2
 	tenant_name=$3
-	vault_config=$platform_root/k8s/bases/infrastructure/vault-config/job.yaml
+	vault_config=$platform_root/k8s/bases/infrastructure/openbao/config/job.yaml
 	rename_script=$scaffold_root/scripts/rename-placeholders.sh
 
 	for required_file in \
@@ -249,7 +249,7 @@ validate_platform() {
 	platform_root=$1
 	scaffold_root=${2:-$repo_root}
 	rgd=$platform_root/k8s/bases/infrastructure/resource-graph-definitions/tenant/resource-graph-definition.yaml
-	vault_config=$platform_root/k8s/bases/infrastructure/vault-config/job.yaml
+	vault_config=$platform_root/k8s/bases/infrastructure/openbao/config/job.yaml
 	manual_root=$platform_root/k8s/bases/apps/ascoachingogvaner
 	manual_namespace=$manual_root/namespace.yaml
 	manual_service_account=$manual_root/service-account.yaml
@@ -454,7 +454,7 @@ trap 'rm -rf "$mutation_dir"' EXIT
 baseline=$mutation_dir/baseline
 mkdir -p \
 	"$baseline/k8s/bases/infrastructure/resource-graph-definitions" \
-	"$baseline/k8s/bases/infrastructure/vault-config" \
+	"$baseline/k8s/bases/infrastructure/openbao/config" \
 	"$baseline/k8s/bases/apps"
 cp -R \
 	"$platform_root/k8s/bases/infrastructure/resource-graph-definitions/tenant" \
@@ -463,8 +463,8 @@ cp -R \
 	"$platform_root/k8s/bases/apps/ascoachingogvaner" \
 	"$baseline/k8s/bases/apps/ascoachingogvaner"
 cp \
-	"$platform_root/k8s/bases/infrastructure/vault-config/job.yaml" \
-	"$baseline/k8s/bases/infrastructure/vault-config/job.yaml"
+	"$platform_root/k8s/bases/infrastructure/openbao/config/job.yaml" \
+	"$baseline/k8s/bases/infrastructure/openbao/config/job.yaml"
 
 # Counted, not hand-written — so that adding a mutation cannot leave the PASS
 # line overstating or understating coverage.
@@ -516,7 +516,7 @@ run_vault_mutation() {
 	mutant=$mutation_dir/vault-mutant
 	rm -rf "$mutant"
 	cp -R "$baseline" "$mutant"
-	vault_mutant=$mutant/k8s/bases/infrastructure/vault-config/job.yaml
+	vault_mutant=$mutant/k8s/bases/infrastructure/openbao/config/job.yaml
 	sed "$mutation" "$vault_mutant" > "$mutation_dir/vault-mutant.yaml"
 	mv "$mutation_dir/vault-mutant.yaml" "$vault_mutant"
 	if (validate_platform "$mutant") >/dev/null 2>&1; then
@@ -533,7 +533,7 @@ run_vault_duplicate() {
 	mutant=$mutation_dir/vault-duplicate
 	rm -rf "$mutant"
 	cp -R "$baseline" "$mutant"
-	vault_mutant=$mutant/k8s/bases/infrastructure/vault-config/job.yaml
+	vault_mutant=$mutant/k8s/bases/infrastructure/openbao/config/job.yaml
 	awk -v header="$header" -v terminator="$terminator" '
 		index($0, header) { capture = 1 }
 		{ print }
@@ -553,7 +553,7 @@ run_vault_prefixed_role_control() {
 	mutant=$mutation_dir/vault-prefixed-role
 	rm -rf "$mutant"
 	cp -R "$baseline" "$mutant"
-	vault_mutant=$mutant/k8s/bases/infrastructure/vault-config/job.yaml
+	vault_mutant=$mutant/k8s/bases/infrastructure/openbao/config/job.yaml
 	sed 's|auth/kubernetes/role/wedding-app|auth/kubernetes/role/ascoachingogvaner-legacy|' \
 		"$vault_mutant" > "$mutation_dir/vault-prefixed-role.yaml"
 	if cmp -s "$vault_mutant" "$mutation_dir/vault-prefixed-role.yaml"; then
