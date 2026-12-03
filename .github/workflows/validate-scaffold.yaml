@@ -1107,7 +1107,7 @@ jobs:
           egress-policy: audit
       - name: 📣 Open or update the drift issue
         if: needs.validate-scaffold.result != 'success' || needs.admissibility.result != 'success' || needs.pod-security-admission.result != 'success'
-        uses: devantler-tech/.github/actions/upsert-issue@b01041dc9edca64991d6604e39f563e7a53c27c5 # v23.14.0
+        uses: devantler-tech/.github/actions/upsert-issue@b4ff29fda61d656696313cbd5d4c1cda7af0864d # v23.14.1
         with:
           title: "Scheduled scaffold validation is failing on main"
           body: |
@@ -1121,7 +1121,7 @@ jobs:
             Read the failing step's message first: a check that could not evaluate its input names that as its cause, separately from a policy verdict. This issue is updated by every failing scheduled run and closed by the next passing one.
       - name: ✅ Close the drift issue
         if: needs.validate-scaffold.result == 'success' && needs.admissibility.result == 'success' && needs.pod-security-admission.result == 'success'
-        uses: devantler-tech/.github/actions/upsert-issue@b01041dc9edca64991d6604e39f563e7a53c27c5 # v23.14.0
+        uses: devantler-tech/.github/actions/upsert-issue@b4ff29fda61d656696313cbd5d4c1cda7af0864d # v23.14.1
         with:
           title: "Scheduled scaffold validation is failing on main"
           open: "false"

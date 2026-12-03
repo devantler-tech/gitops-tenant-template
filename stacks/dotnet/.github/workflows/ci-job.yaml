@@ -22,7 +22,7 @@ jobs:
       # Sets up the SDK global.json pins, then builds and tests the solution.
       # Warnings are errors, so this also enforces the analyzers and code style.
       - name: 🧪 Build and test
-        uses: devantler-tech/.github/actions/run-dotnet-tests@b01041dc9edca64991d6604e39f563e7a53c27c5 # v23.14.0
+        uses: devantler-tech/.github/actions/run-dotnet-tests@b4ff29fda61d656696313cbd5d4c1cda7af0864d # v23.14.1
         with:
           # Public dependencies need no authenticated restore or coverage upload.
           github-token: ""
