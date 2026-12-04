@@ -33,7 +33,7 @@ jobs:
           persist-credentials: false
       - name: 📦 Publish signed application
         id: publish
-        uses: devantler-tech/.github/actions/publish-app@b01041dc9edca64991d6604e39f563e7a53c27c5 # v23.14.0
+        uses: devantler-tech/.github/actions/publish-app@ea399e787e257e098f0bdd195baea3a15b940285 # v23.15.2
         with:
           app-name: ${{ github.event.repository.name }}
           app-manifest: ${{ hashFiles('deploy/base/deployment.yaml') != '' && 'base/deployment.yaml' || 'deployment.yaml' }}
